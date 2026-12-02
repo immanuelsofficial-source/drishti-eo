@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FAFAFA;
+  color: #111827;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean, restrained scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F4F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A1A1AA;
+}
+
+/* Leaflet light modern SaaS overrides */
+.leaflet-container {
+  background: #F4F4F5 !important;
+  font-family: var(--font-sans) !important;
+  color: #111827;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #FFFFFF !important;
+  color: #111827 !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 25px -5px rgba(17, 24, 39, 0.12) !important;
+}
+
+.leaflet-popup-tip {
+  background: #FFFFFF !important;
+  border: 1px solid #E4E4E7 !important;
+}
+
+.leaflet-popup-close-button {
+  color: #6B7280 !important;
+}
+
+.leaflet-tooltip {
+  background: #FFFFFF !important;
+  color: #111827 !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.10) !important;
+  padding: 6px 10px !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #6B7280 !important;
+  font-size: 10px !important;
+  border-top-left-radius: 6px;
+}
+
+.leaflet-control-attribution a {
+  color: #4F46E5 !important;
+}
+
+.leaflet-control-scale-line {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: #D4D4D8 !important;
+  color: #374151 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+}
+
+/* Indigo SaaS range input */
+input[type="range"].command-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #E4E4E7;
+  height: 5px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].command-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #4F46E5;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(79, 70, 229, 0.35);
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+input[type="range"].command-slider::-webkit-slider-thumb:hover {
+  background: #4338CA;
+  transform: scale(1.08);
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animated-rescue-route {
+  animation: routeDash 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-rescue-route {
+    animation: none;
+  }
+}
+
+/* Clean PDF / Print export styling for Situation Report (SITREP) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .sitrep-print-modal {
+    position: static !important;
+    inset: auto !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .sitrep-print-sheet {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .sitrep-print-body {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

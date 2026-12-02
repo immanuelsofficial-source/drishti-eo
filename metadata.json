@@ -1,0 +1,6 @@
+{
+  "name": "DRISHTI-EO — Agentic Disaster Assessment & Response Command",
+  "description": "ISRO DMSP-aligned multimodal Earth Observation, edge UAV video analytics, sub-10m photogrammetric georeferencing, and multi-agent emergency response command platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
